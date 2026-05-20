@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Resolution SLA targets for Help Desk cases by category and priority</description>
+    <label>HD SLA Policy</label>
+    <pluralLabel>HD SLA Policies</pluralLabel>
+    <visibility>Public</visibility>
+</CustomObject>

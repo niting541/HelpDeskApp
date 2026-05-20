@@ -1,0 +1,33 @@
+<template>
+    <lightning-card title="New ticket" icon-name="utility:add">
+        <div class="slds-p-around_medium slds-form_stacked">
+            <lightning-input label="Subject" value={subject} required onchange={handleSubject}></lightning-input>
+            <lightning-textarea label="Description" value={description} onchange={handleDescription} class="slds-m-top_small"></lightning-textarea>
+
+            <div class="slds-grid slds-wrap slds-gutters slds-m-top_small">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                    <lightning-combobox name="category" label="Category" value={category} options={categoryOptions} onchange={handleCategory} required></lightning-combobox>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                    <lightning-input label="Subcategory" value={subcategory} onchange={handleSubcategory}></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                    <lightning-combobox name="priority" label="Priority" value={priority} options={priorityOptions} onchange={handlePriority}></lightning-combobox>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                    <lightning-record-picker
+                        label="Requester (Contact)"
+                        object-api-name="Contact"
+                        placeholder="Search Contacts"
+                        value={contactId}
+                        onchange={handleContact}
+                    ></lightning-record-picker>
+                </div>
+            </div>
+
+            <div class="slds-m-top_medium">
+                <lightning-button variant="brand" label="Submit ticket" onclick={handleSubmit} disabled={saving}></lightning-button>
+            </div>
+        </div>
+    </lightning-card>
+</template>

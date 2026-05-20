@@ -1,0 +1,30 @@
+<template>
+    <lightning-card title="Help Desk" icon-name="standard:case">
+        <div slot="actions">
+            <lightning-button-icon icon-name="utility:refresh" alternative-text="Refresh" onclick={handleRefresh}></lightning-button-icon>
+        </div>
+        <div class="page slds-p-around_medium">
+            <c-help-desk-error-panel errors={errorList}></c-help-desk-error-panel>
+
+            <template if:true={kpis}>
+                <div class="kpi-grid slds-m-bottom_medium">
+                    <template for:each={kpiCards} for:item="card">
+                        <c-help-desk-kpi-card key={card.id} label={card.label} value={card.value}></c-help-desk-kpi-card>
+                    </template>
+                </div>
+
+                <h2 class="slds-text-heading_small slds-m-bottom_small">Recent activity</h2>
+                <template if:true={hasRecent}>
+                    <lightning-datatable key-field="id" data={recentRows} columns={columns} hide-checkbox-column></lightning-datatable>
+                </template>
+                <template if:false={hasRecent}>
+                    <c-help-desk-empty-state title-text="No cases yet" hint="Create a case from the Intake tab or the standard Case tab."></c-help-desk-empty-state>
+                </template>
+            </template>
+
+            <template if:true={showSpinner}>
+                <lightning-spinner alternative-text="Loading"></lightning-spinner>
+            </template>
+        </div>
+    </lightning-card>
+</template>

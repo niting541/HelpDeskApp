@@ -1,0 +1,9 @@
+<template>
+    <template if:true={hasErrors}>
+        <div class="slds-notify slds-notify_alert slds-theme_alert-texture slds-theme_error slds-m-bottom_medium" role="alert">
+            <template for:each={errorLines} for:item="err">
+                <p key={err.key}>{err.text}</p>
+            </template>
+        </div>
+    </template>
+</template>

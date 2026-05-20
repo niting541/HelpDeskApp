@@ -1,0 +1,47 @@
+<template>
+    <lightning-card title="Ticket console" icon-name="standard:case_list">
+        <div class="slds-p-around_medium">
+            <c-help-desk-error-panel errors={errorList}></c-help-desk-error-panel>
+
+            <div class="filter-bar slds-grid slds-wrap slds-gutters_small slds-m-bottom_medium">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                    <lightning-input type="search" label="Search" value={searchKey} onchange={handleSearchKey} placeholder="Number or subject"></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-6">
+                    <lightning-combobox name="category" label="Category" value={category} options={categoryOptions} onchange={handleCategory}></lightning-combobox>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-6">
+                    <lightning-combobox name="sla" label="SLA status" value={slaStatus} options={slaOptions} onchange={handleSla}></lightning-combobox>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-6 slds-align-bottom">
+                    <lightning-input type="checkbox" label="Escalated only" checked={escalatedOnly} onchange={handleEscalated}></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-6 slds-align-bottom">
+                    <lightning-input type="checkbox" label="My tickets" checked={myTicketsOnly} onchange={handleMine}></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-6 slds-align-bottom">
+                    <lightning-button variant="brand" label="Apply" onclick={runSearch} class="slds-m-top_large"></lightning-button>
+                </div>
+            </div>
+
+            <template if:true={loading}>
+                <lightning-spinner alternative-text="Loading"></lightning-spinner>
+            </template>
+
+            <template if:false={loading}>
+                <template if:true={rows.length}>
+                    <lightning-datatable
+                        key-field="id"
+                        data={rows}
+                        columns={columns}
+                        onrowaction={handleRowAction}
+                        hide-checkbox-column
+                    ></lightning-datatable>
+                </template>
+                <template if:false={rows.length}>
+                    <c-help-desk-empty-state title-text="No tickets match" hint="Adjust filters and click Apply."></c-help-desk-empty-state>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>
