@@ -1,41 +1,46 @@
 # Salesforce Help Desk (Case + LWC + Apex)
 
-Lightning-first internal help desk: **Case** extensions, **SLA** policies (Custom Metadata), **LWC** home/console/intake, **Apex** controllers, and the **Help Desk** Lightning app.
+**Repository:** [https://github.com/niting541/HelpDeskApp](https://github.com/niting541/HelpDeskApp)
 
-This repository is intentionally **small**: only Help Desk metadata lives here so you can version and deploy it independently.
+Lightning-first internal help desk on **Case**: `HD_*` fields, **SLA** Custom Metadata (`HD_SLA_Policy__mdt`), **LWC** home / console / intake, **Apex** controllers, **Help Desk** Lightning app, **Help Desk Agent** permission set.
+
+---
+
+## Documentation
+
+| Document | Purpose |
+|----------|---------|
+| **[packages/help-desk/SETUP.md](packages/help-desk/SETUP.md)** | **Start here:** clone URL, prerequisites, deploy steps, permission set, app launcher, tests, troubleshooting, **GitHub About** blurb to paste. |
+| [packages/help-desk/README.md](packages/help-desk/README.md) | Short deploy command reference. |
+| [PUSH_TO_GITHUB.md](PUSH_TO_GITHUB.md) | How to add `origin` and push updates. |
+
+---
+
+## Quick start
+
+```bash
+git clone https://github.com/niting541/HelpDeskApp.git
+cd HelpDeskApp
+sf org login web --alias myorg
+sf project deploy start --manifest packages/help-desk/package.xml --target-org myorg --wait 30
+```
+
+Then assign **Help Desk Agent** and open the **Help Desk** app. Details: **SETUP.md** (link above).
+
+---
 
 ## Contents
 
 | Path | Description |
 |------|-------------|
-| `force-app/main/default/` | Case custom fields (`HD_*`), CMDT `HD_SLA_Policy__mdt`, Apex, LWCs, app, tabs, flexipages, permission set |
-| `packages/help-desk/` | `package.xml` manifest + `deploy.ps1` + README for scoped deploys |
-| `config/project-scratch-def.json` | Optional scratch org shape |
+| `force-app/main/default/` | Case fields, CMDT, Apex, LWCs, app, tabs, flexipages, permission set |
+| `packages/help-desk/` | `package.xml`, `deploy.ps1`, **SETUP.md**, README |
+| `config/project-scratch-def.json` | Optional scratch org definition |
 | `sfdx-project.json` | Salesforce DX project (API 65.0) |
 
 ## SLA automation
 
-There is **no Case Apex trigger** in this package. `CaseSLAService` holds the SLA logic; call it from **record-triggered Flow**, your own trigger, or invocable Apex if you want automatic `HD_SLA_Due__c` / `HD_SLA_Status__c` updates.
-
-## Deploy
-
-From this repository root:
-
-```bash
-sf org login web --alias myorg
-sf project deploy start --manifest packages/help-desk/package.xml --target-org myorg --wait 30
-```
-
-Windows:
-
-```powershell
-.\packages\help-desk\deploy.ps1 -TargetOrg myorg
-```
-
-## After deploy
-
-1. Assign permission set **Help Desk Agent** (`HelpDeskAgent`) to users.  
-2. Open the **Help Desk** app from the App Launcher.
+No Case **trigger** is included. Use **Flow** or your own trigger to call **`CaseSLAService.applySla`** if you want `HD_SLA_Due__c` / `HD_SLA_Status__c` maintained automatically.
 
 ## Tests
 
